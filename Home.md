@@ -95,4 +95,4 @@ But not
 `0/10 * * * *`
 
 However again, please never set the cron faster than 15 minutes, (*/15 * * * *) even for testing purposes.
-We highly recommend you review your crons with crontab.guru here: https://crontab.guru/
+We highly recommend you review your crons with [crontab.guru](https://crontab.guru/) [here](https://crontab.guru/)
