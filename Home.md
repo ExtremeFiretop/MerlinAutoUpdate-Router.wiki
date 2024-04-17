@@ -60,5 +60,20 @@
 ### Question 20: Are the downloaded .zip files deleted in a clean-up process?
 **Answer 20:** Yes, for installations without a USB, zip files are immediately cleaned up post-extraction. For USB installations, zip files are overwritten on each run.
 
-### Question 21: Why is my cron schedule not triggering at expected times?
-**Answer 21:** Ensure that the cron job is not set faster than every 15 minutes due to the MerlinAU lock file, which releases only after 10 minutes. Validate crons with [crontab.guru](https://crontab.guru).
+### Question 21: Why is my cron schedule not triggering at expected times? Are there limitations to the cron job schedules?
+**Answer 21:** Yes, we ask that you never set a cron faster than every 15 minutes (i.e */15 * * * *) due to the MerlinAU lock file which is set to release only after 10 minutes has passed. (To allow undisturbed updates).
+Also some crons while being considered valid on some Linux systems, are considered invalid or non-standard for the routers embedded cron daemon, such examples can be found below:
+[View attachment 57356](https://www.snbforums.com/attachments/57356/)
+www.snbforums.com
+[MerlinAU - MerlinAU v1.0.8 - The Ultimate Firmware Auto-Updater (Now available in AMTM)](https://www.snbforums.com/threads/merlinau-v1-0-8-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-899085)
+
+For the example above, every 10 minutes should be either:
+
+0-59/10 * * * *
+Or
+*/10 * * * *
+But not
+0/10 * * * *
+
+However again, please never set the cron faster than 15 minutes, (*/15 * * * *) even for testing purposes.
+We highly recommend you review your crons with crontab.guru here: https://crontab.guru/
