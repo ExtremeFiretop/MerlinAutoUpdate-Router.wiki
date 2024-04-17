@@ -1,64 +1,81 @@
 ## Frequently Asked Questions (FAQ) for MerlinAutoUpdate (MerlinAU)
 
 ### Question 1: Does MerlinAU back up JFFs, Swap file, NVRAM, etc.?
-**Answer 1:** No, MerlinAU itself does not perform backups. It saves the firmware update file on the USB before flashing. For comprehensive backup solutions, we recommend using BACKUPMON. MerlinAU integrates with BACKUPMON to ensure data is backed up before any firmware update.
+**Answer 1:** No, MerlinAU itself does not perform backups. However it does saves the firmware update file on the USB before flashing. We recommend using BACKUPMON for comprehensive backup solutions. Found here: https://github.com/ViktorJp/BACKUPMON
+MerlinAU integrates with BACKUPMON to ensure data is backed up before any firmware update. Ensure BACKUPMON is installed for backups.
 
 ### Question 2: Does it upgrade to the same firmware version I have on ROG models, or does it default to the non-ROG version?
-**Answer 2:** MerlinAU offers a choice between ROG or Pure versions upon the first interactive flash attempt for ROG models. If not configured initially, it defaults to the Pure version, which can be changed later.
+**Answer 2:** MerlinAU offers a choice between ROG or Pure versions upon the first interactive flash attempt for ROG models.
+If not configured initially on the Advanced options, it defaults to the Pure version, which can be changed later.
 
 ### Question 3: Is there an option to check for MerlinAU updates?
 **Answer 3:** Yes, MerlinAU includes a built-in self-update function.
 
 ### Question 4: Can MerlinAU send email notifications? How do I setup email credentials?
-**Answer 4:** Email notifications can be configured via the "em" option in AMTM, called "email settings." MerlinAU sends notifications for new firmware availability, start and completion of flashing, firmware mismatches, and when high-risk phrases are found in change logs.
+**Answer 4:** Email notifications can be configured via the "em" option called "email settings" in AMTM.
+MerlinAU will send Email notifications when a new firmware version is available, at the start and completion of flashing, if the firmware does not match the sha245 file, and when high-risk phrases are found in change logs.
 
-### Question 5: How does the tool handle manual reboots required by some upgrades?
+### Question 5: How does MerlinAU handle manual reboots required by some upgrades?
 **Answer 5:** MerlinAU manages manual reboots, including a 3-minute wait for the firmware upload and flash auto-reboot, and initiates a reboot if the router hasn't restarted within the last 3 minutes.
 
 ### Question 6: Has RMerlin reviewed this project?
-**Answer 6:** Yes, RMerlin has reviewed the project and approved the use of the curl method.
+**Answer 6:** Yes, RMerlin has reviewed the project and approved the use of the curl method. 
+Found [here](https://www.snbforums.com/threads/introducing-merlinau-the-ultimate-firmware-auto-updater-addon.88577/post-887594)
 
 ### Question 7: Does using alpha/beta firmware releases affect MerlinAU's functionality?
 **Answer 7:** MerlinAU treats alpha/beta releases as lower priority, updating to official releases when available, but allows manual control over this feature.
 
 ### Question 8: Can mesh nodes with Merlin and AMTM use MerlinAU?
-**Answer 8:** Yes, each node requires MerlinAU installed individually for updates.
+**Answer 8:** Yes, each node requires the MerlinAU installed individually for updates.
 
 ### Question 9: Is there a feature to schedule firmware updates to avoid interruptions?
-**Answer 9:** MerlinAU includes Update Schedule and Postponement days options to avoid updates during inconvenient times. Users can fine-tune the update schedule using the cron setting found under advanced options.
+**Answer 9:** MerlinAU includes Update Schedule and Postponement days options, allowing users to avoid updates during inconvenient times. Additionally, users can fine-tune the update schedule using the cron setting found under advanced options, providing further flexibility in managing firmware updates.
+Please reference [crontab.guru](https://crontab.guru/) for [cron examples](https://crontab.guru/examples.html).
+
+Please also reference question 21 in this FAQ for cron schedule limitations.
 
 ### Question 10: What failsafes are in place for automated updates, especially concerning router crashes?
-**Answer 10:** MerlinAU uses the same update process as manual updates, including memory management and checksum verification. It recommends using BACKUPMON for backups before update flashes.
+**Answer 10:** MerlinAU uses the same update process as manual updates, however, it includes memory management and checksum verification and log file verification. It recommends using BACKUPMON for backups before update flashes.
 
-### Question 11: Does the tool allow reviewing release notes/change logs before an update?
-**Answer 11:** MerlinAU implements passive changelog verification to identify potential issues and gives users the option to delay updates for thorough review.
+### Question 11: Does the MerlinAU allow reviewing release notes/change logs before an update?
+**Answer 11:** MerlinAU implements passive changelog verification to identify potential issues and gives users the option to delay updates for thorough review. Users are reminded to review change logs independently and thoroughly.
 
 ### Question 12: Can the MerlinAU script auto-update itself without user action?
 **Answer 12:** No, to maintain user control and encourage manual review of changes, MerlinAU does not auto-update itself. It notifies users of available script updates and prompts to download the update.
 
-### Question 13: What happens if the firmware is corrupt?
-**Answer 13:** MerlinAU verifies the firmware file's integrity before updating and halts the process if discrepancies are found, notifying the user.
+### Question 13: What happens if the downloaded firmware is corrupt?
+**Answer 13:** MerlinAU verifies the firmware file's integrity before updating and halts the process if discrepancies are found, notifying the user. If the firmware file's checksum doesn't match, MerlinAU halts the update process and sends an email notification.
 
 ### Question 14: Does MerlinAU stop other services and unmount USB before flashing?
 **Answer 14:** Yes, it stops all Entware services and safely ejects the USB drive before proceeding with the firmware flash.
 
 ### Question 15: What do we do in a worst-case scenario?
-**Answer 15:** In a worst-case scenario where the router is not functioning as expected, perform a factory reset using the reset or WPS button. If this fails, use the ASUS Rescue Tool for a recovery operation.
+**Answer 15:** In the event of a worst-case scenario where your router is not functioning as expected and standard troubleshooting steps have not resolved the issue, the first step is to perform a factory reset.
+
+This can be done by using the reset or WPS button on the router, instead of through the graphical user interface (GUI).
+If a factory reset does not resolve the problem, the next step is to use the ASUS Rescue Tool for a recovery operation on the router.  https://www.asus.com/ca-en/support/faq/1000814/
+
+This process is designed to restore your router to a functional state by reinstalling the firmware, ensuring that your device can return to normal operation.
 
 ### Question 16: Will this update a router to newer beta firmware?
-**Answer 16:** No, the MerlinAU addon focuses on safety and stability, automatically flashing only stable firmware versions that have completed beta testing.
+**Answer 16:** No, MerlinAU addon is designed with a focus on safety and stability, ensuring that only stable firmware versions that have completed beta testing are automatically flashed onto your router. 
+
+This design choice prevents the automatic update to beta firmware, ensuring that your router maintains a stable and secure operation.
 
 ### Question 17: Why are AC class routers incompatible with MerlinAU?
-**Answer 17:** The MerlinAU script is not compatible with most AC class routers due to safety concerns with single partition systems and because most AC class routers are on end-of-life support.
+**Answer 17:** The MerlinAU script is not compatible with most AC class routers and will not attempt to update due to safety concerns associated with single partition systems. Furthermore, most AC class routers are on end-of-life support and not expected to receive further updates. 
 
-### Question 18: What happens if a second newer firmware is released during the postponement period?
-**Answer 18:** If a newer firmware version is released during the postponement period, MerlinAU restarts the postponement period and sends an update notification with the latest version details.
+Discussion found [here](https://www.snbforums.com/threads/merlinau-v1-0-4-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-887602)
+
+### Question 18: What happens if a second newer firmware is released during the postponement period? Does the postponement restart?
+**Answer 18:** Yes, if a newer firmware version is released during the postponement period, MerlinAU restarts the postponement period. The script automatically sends an update notification with the latest version details and date, ensuring that the newest firmware is always prioritized for download, and postponement is re-applied accordingly if a newer update is detected within the original postpone window.
 
 ### Question 19: Can I disable update checks, or skip a specific update?
-**Answer 19:** Yes, you can bypass a specific update or temporarily halt all update checks on MerlinAU by selecting option 3 from the main menu.
+**Answer 19:** Yes, you have the option to bypass a particular update or temporarily halt all update checks on MerlinAU by selecting option 3 from the main menu. This action deactivates the update check feature until re-enabled, preventing any attempts to apply updates. Should you later decide that you wish to install a more recent firmware version, simply reactivate the update checks in MerlinAU, and it will prioritize downloading the latest firmware available at that time.
 
 ### Question 20: Are the downloaded .zip files deleted in a clean-up process?
-**Answer 20:** Yes, for installations without a USB, zip files are immediately cleaned up post-extraction. For USB installations, zip files are overwritten on each run.
+**Answer 20:** Yes, for installations without a USB, the zip files are immediately cleaned up post-extraction from the zip file. However, for USB installations, the zip files are not instantly removed, but are instead overwritten on each run on the USB. The firmware file is unzipped locally into the home folder for flashing, regardless of the method.
+The firmware file itself is deleted from the home directory in the reboot post-flash.
 
 ### Question 21: Why is my cron schedule not triggering at expected times? Are there limitations to the cron job schedules?
 **Answer 21:** Yes, we ask that you never set a cron faster than every 15 minutes (i.e */15 * * * *) due to the MerlinAU lock file which is set to release only after 10 minutes has passed. (To allow undisturbed updates).
