@@ -1,7 +1,8 @@
 ## Frequently Asked Questions (FAQ) for MerlinAutoUpdate (MerlinAU)
 
 ### Question 1: Does MerlinAU back up JFFs, Swap file, NVRAM, etc.?
-**Answer 1:** No, MerlinAU itself does not perform backups. However it does saves the firmware update file on the USB before flashing. We recommend using BACKUPMON for comprehensive backup solutions. Found on Github [here](https://github.com/ViktorJp/BACKUPMON) and SNBForums [here](https://www.snbforums.com/threads/backupmon-v1-7-2-apr-1-2024-backup-restore-your-router-jffs-nvram-external-usb-drive-cifs-smb-nfs-now-available-in-amtm.89127/)
+**Answer 1:** No, MerlinAU itself does not perform backups. However it does saves the firmware update file on the USB before flashing. We recommend using BACKUPMON for comprehensive backup solutions. Found on Github [here](https://github.com/ViktorJp/BACKUPMON) and SNBForums [here](https://www.snbforums.com/threads/backupmon-v1-7-2-apr-1-2024-backup-restore-your-router-jffs-nvram-external-usb-drive-cifs-smb-nfs-now-available-in-amtm.89127/).
+
 MerlinAU integrates with BACKUPMON to ensure data is backed up before any firmware update. Ensure BACKUPMON is installed for backups.
 
 ### Question 2: Does it upgrade to the same firmware version I have on ROG models, or does it default to the non-ROG version?
