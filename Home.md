@@ -61,7 +61,7 @@ This process is designed to restore your router to a functional state by reinsta
 ### Question 16: Will this update a router to newer beta firmware?
 **Answer 16:** No, MerlinAU addon is designed with a focus on safety and stability, ensuring that only stable firmware versions that have completed beta testing are automatically flashed onto your router. 
 
-This design choice prevents the automatic update to beta firmware, ensuring that your router maintains a stable and secure operation.
+This design choice prevents the automatic update to beta firmware, ensuring that your router maintains a stable and secure operation. Users seeking to experiment with beta firmware must manually download and install these versions.
 
 ### Question 17: Why are AC class routers incompatible with MerlinAU?
 **Answer 17:** The MerlinAU script is not compatible with most AC class routers and will not attempt to update due to safety concerns associated with single partition systems. Furthermore, most AC class routers are on end-of-life support and not expected to receive further updates. 
