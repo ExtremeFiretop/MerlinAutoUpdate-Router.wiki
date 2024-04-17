@@ -95,7 +95,7 @@ But not:
 `0/10 * * * *`
 
 However, again, please never set a cron job faster than 15 minutes, (`*/15 * * * *`) even for testing purposes.
-We highly recommend you review your cron job schedule settings with [crontab.guru](https://crontab.guru/)[here](https://crontab.guru/)
+We highly recommend you review your cron job schedule settings with [crontab.guru](https://crontab.guru/).
 
 ### Question 22: Can MerlinAU update an AiMesh Node from the primary router?
 **Answer 22:** No, at this time MerlinAU does not flash the mesh nodes from the primary router.
