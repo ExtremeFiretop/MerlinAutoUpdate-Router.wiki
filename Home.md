@@ -26,7 +26,7 @@ Found [here](https://www.snbforums.com/threads/introducing-merlinau-the-ultimate
 ### Question 7: Does using Alpha/Beta firmware releases affect MerlinAU's functionality?
 **Answer 7:** MerlinAU treats Alpha/Beta releases as lower priority, updating to official releases when available, but allows manual control over this feature.
 
-### Question 8: Can mesh nodes with Merlin and AMTM use MerlinAU?
+### Question 8: Can AiMesh nodes with Merlin and AMTM use MerlinAU?
 **Answer 8:** Yes, each node requires the MerlinAU installed individually for updates.
 
 ### Question 9: Is there a feature to schedule firmware updates to avoid interruptions?
