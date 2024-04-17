@@ -95,4 +95,9 @@ But not
 `0/10 * * * *`
 
 However again, please never set the cron faster than 15 minutes, (*/15 * * * *) even for testing purposes.
-We highly recommend you review your crons with [crontab.guru](https://crontab.guru/) [here](https://crontab.guru/)
+We highly recommend you review your crons with [crontab.guru](https://crontab.guru/)[here](https://crontab.guru/)
+
+### Question 22: Can MerlinAU update an AiMesh Node from the primary router?
+**Answer 22:** No MerlinAU does not flash the nodes from the primary, at this time.
+It does however check any AiMesh nodes for available updates and sends a summery email for any updates found for the nodes. 
+You still need MerlinAU for each node you wish to auto-update. The "AiMesh Nodes" menu will be disabled on anything but the primary router.
