@@ -68,9 +68,13 @@ Also some crons while being considered valid on some Linux systems, are consider
 For the example above, every 10 minutes should be either:
 
 `0-59/10 * * * *`
+
 Or
+
 `*/10 * * * *`
+
 But not
+
 `0/10 * * * *`
 
 However again, please never set the cron faster than 15 minutes, (*/15 * * * *) even for testing purposes.
