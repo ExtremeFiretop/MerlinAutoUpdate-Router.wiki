@@ -47,11 +47,11 @@ Please also reference question 21 in this FAQ for cron schedule limitations.
 ### Question 13: What happens if the downloaded firmware is corrupt?
 **Answer 13:** MerlinAU verifies the firmware file's integrity before updating and halts the process if discrepancies are found, notifying the user. If the firmware file's checksum doesn't match, MerlinAU halts the update process and sends an email notification.
 
-### Question 14: Does MerlinAU stop other services and unmount USB before flashing?
+### Question 14: Does MerlinAU stop other services and unmount the USB drive(s) before flashing?
 **Answer 14:** Yes, it stops all Entware services and safely ejects the USB drive before proceeding with the firmware flash.
 
 ### Question 15: What do we do in a worst-case scenario?
-**Answer 15:** In the event of a worst-case scenario where your router is not functioning as expected and standard troubleshooting steps have not resolved the issue, the first step is to perform a factory reset.
+**Answer 15:** In the event of a worst-case scenario where your router is not functioning as expected and standard troubleshooting steps have not resolved the issue, the first step is to perform a Factory Defaults Reset.
 
 This can be done by using the reset or WPS button on the router, instead of through the graphical user interface (GUI).
 If a factory reset does not resolve the problem, the next step is to use the ASUS Rescue Tool for a recovery operation on the router.  https://www.asus.com/ca-en/support/faq/1000814/
@@ -72,15 +72,15 @@ Discussion found [here](https://www.snbforums.com/threads/merlinau-v1-0-4-the-ul
 **Answer 18:** Yes, if a newer firmware version is released during the postponement period, MerlinAU restarts the postponement period. The script automatically sends an update notification with the latest version details and date, ensuring that the newest firmware is always prioritized for download, and postponement is re-applied accordingly if a newer update is detected within the original postpone window.
 
 ### Question 19: Can I disable update checks, or skip a specific update?
-**Answer 19:** Yes, you have the option to bypass a particular update or temporarily halt all update checks on MerlinAU by selecting option 3 from the main menu. This action deactivates the update check feature until re-enabled, preventing any attempts to apply updates. Should you later decide that you wish to install a more recent firmware version, simply reactivate the update checks in MerlinAU, and it will prioritize downloading the latest firmware available at that time.
+**Answer 19:** Yes, you have the option to bypass a particular update or temporarily halt all update checks on MerlinAU by selecting option 3 from the Main Menu. This action deactivates the update check feature until re-enabled, preventing any attempts to apply updates. Should you later decide that you wish to install a more recent firmware version, simply reactivate the update checks in MerlinAU, and it will prioritize downloading the latest firmware available at that time.
 
 ### Question 20: Are the downloaded .zip files deleted in a clean-up process?
-**Answer 20:** Yes, for installations without a USB, the zip files are immediately cleaned up post-extraction from the zip file. However, for USB installations, the zip files are not instantly removed, but are instead overwritten on each run on the USB. The firmware file is unzipped locally into the home folder for flashing, regardless of the method.
+**Answer 20:** Yes, for installations without a USB, the zip files are immediately cleaned up post-extraction from the zip file. However, for USB installations, the zip files are not instantly removed but are instead overwritten on each run on the USB. The firmware file is unzipped locally into the home folder for flashing, regardless of the method.
 The firmware file itself is deleted from the home directory in the reboot post-flash.
 
-### Question 21: Why is my cron schedule not triggering at expected times? Are there limitations to the cron job schedules?
-**Answer 21:** Yes, we ask that you never set a cron faster than every 15 minutes (i.e */15 * * * *) due to the MerlinAU lock file which is set to release only after 10 minutes has passed. (To allow undisturbed updates).
-Also some crons while being considered valid on some Linux systems, are considered invalid or non-standard for the routers embedded cron daemon, such examples can be found [here](https://www.snbforums.com/threads/merlinau-v1-0-8-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-899085)
+### Question 21: Why is my scheduled cron job not triggering at the expected times? Are there limitations to the cron job schedules?
+**Answer 21:** Yes, we ask that you never set a cron job to execute more frequently than every 15 minutes (i.e `*/15 * * * *`) due to the MerlinAU lock file which is set to release only after 10 minutes have passed (to allow for undisturbed and uninterrupted updates).
+Also, note that while some cron job schedules are considered valid on some Linux systems, they are considered invalid or non-standard for the router's embedded cron daemon, such examples can be found [here](https://www.snbforums.com/threads/merlinau-v1-0-8-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-899085)
 
 For the example above, every 10 minutes should be either:
 
@@ -90,15 +90,15 @@ Or
 
 `*/10 * * * *`
 
-But not
+But not:
 
 `0/10 * * * *`
 
-However again, please never set the cron faster than 15 minutes, (*/15 * * * *) even for testing purposes.
-We highly recommend you review your cron job schedule with [crontab.guru](https://crontab.guru/)[here](https://crontab.guru/)
+However, again, please never set a cron job faster than 15 minutes, (`*/15 * * * *`) even for testing purposes.
+We highly recommend you review your cron job schedule settings with [crontab.guru](https://crontab.guru/)[here](https://crontab.guru/)
 
 ### Question 22: Can MerlinAU update an AiMesh Node from the primary router?
-**Answer 22:** No, at this time MerlinAU does not flash the nodes from the primary router.
+**Answer 22:** No, at this time MerlinAU does not flash the mesh nodes from the primary router.
 
 It does however check any AiMesh nodes for updates available and sends an email summary for any updates found for the nodes. 
 You still need MerlinAU for each node you wish to auto-update. The "AiMesh Nodes" menu will be disabled on anything but the primary router.
