@@ -79,8 +79,7 @@ The firmware file itself is deleted from the home directory in the reboot post-f
 
 ### Question 21: Why is my cron schedule not triggering at expected times? Are there limitations to the cron job schedules?
 **Answer 21:** Yes, we ask that you never set a cron faster than every 15 minutes (i.e */15 * * * *) due to the MerlinAU lock file which is set to release only after 10 minutes has passed. (To allow undisturbed updates).
-Also some crons while being considered valid on some Linux systems, are considered invalid or non-standard for the routers embedded cron daemon, such examples can be found below:
-[MerlinAU - MerlinAU v1.0.8 - The Ultimate Firmware Auto-Updater (Now available in AMTM)](https://www.snbforums.com/threads/merlinau-v1-0-8-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-899085)
+Also some crons while being considered valid on some Linux systems, are considered invalid or non-standard for the routers embedded cron daemon, such examples can be found [here](https://www.snbforums.com/threads/merlinau-v1-0-8-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-899085)
 
 For the example above, every 10 minutes should be either:
 
