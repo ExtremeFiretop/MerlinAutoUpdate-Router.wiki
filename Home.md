@@ -6,8 +6,9 @@
 MerlinAU integrates with BACKUPMON to ensure data is backed up before any firmware update. Ensure BACKUPMON is installed for backups.
 
 ### Question 2: Does it upgrade to the same firmware version I have on ROG models, or does it default to the non-ROG version?
-**Answer 2:** MerlinAU offers a choice between ROG or Pure versions upon the first interactive flash attempt for ROG models.
-If not configured initially on the "Advanced Options" menu, it defaults to the Pure version, which can be changed later.
+**Answer 2:** MerlinAU provides an option to choose between the ROG or Pure firmware versions upon the first interactive flash attempt for ROG models. This choice is also presented in the 'Advanced Options' menu at all times. If the user does not configure this initially and the flash attempt is interactive, they will be prompted to make a selection.
+
+If the first flash attempt is not interactive, and no choice is made initially in the 'Advanced Options' menu, the system defaults to the Pure version. However, this default setting can be changed in subsequent updates by revisiting the 'Advanced Options' menu.
 
 ### Question 3: Is there an option to check for MerlinAU updates?
 **Answer 3:** Yes, MerlinAU includes a built-in self-update function.
