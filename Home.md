@@ -40,7 +40,7 @@ Please also reference question 21 in this FAQ for cron schedule limitations.
 **Answer 10:** MerlinAU uses the same update process as manual updates, however, it includes memory management, checksum verification, and log file verification. It recommends using BACKUPMON for backups before flashing firmware updates.
 
 ### Question 11: Does the MerlinAU allow reviewing release notes/change logs before an update?
-**Answer 11:** MerlinAU implements passive changelog verification to identify potential issues and gives users the option to delay firmware flashes for a thorough review. This changelog verification allows users the script to cancel when run as a cron until run interactively and the flash is approved. Otherwise the changelog feature can be disabled under advanced options. Users are reminded to review change logs independently and thoroughly.
+**Answer 11:** MerlinAU implements passive changelog verification to identify potential issues and gives users the option to delay firmware flashes for a thorough review. This changelog verification allows the script to cancel when run as a cron until run interactively and the flash is approved. Otherwise the changelog feature can be disabled under advanced options. Users are reminded to review change logs independently and thoroughly.
 
 ### Question 12: Can the MerlinAU script auto-update itself without user action?
 **Answer 12:** No, to maintain user control and encourage manual review of changes, MerlinAU does not auto-update itself. It notifies users of available script updates and prompts to download the update.
