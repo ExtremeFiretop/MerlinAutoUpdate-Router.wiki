@@ -45,7 +45,8 @@ Please also reference question 21 in this FAQ for cron schedule limitations.
 - factory default reset
 - break backward compatibility
 - must be manually
-- strongly recommended 
+- strongly recommended
+
 The script will pause until run interactively and the flash is approved. Otherwise the changelog feature can be disabled under advanced options. 
 Users are reminded to review change logs independently and thoroughly.
 
