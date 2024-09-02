@@ -114,3 +114,6 @@ We highly recommend you review your cron job schedule settings with [crontab.gur
 
 It does however check any AiMesh nodes for updates available and sends an email summary for any updates found for the nodes. 
 You still need MerlinAU for each node you wish to auto-update. The "AiMesh Nodes" menu will be disabled on anything but the primary router.
+
+### Question 24: Does MerlinAU support Gnuton firmware and routers?
+**Answer 24:** Yes, Gnuton is supported as of version 1.3.0 of MerlinAU and version 388.8_2 and above with Gnuton firmware. You will need to manually update to 388.8_2 for MerlinAU to function correctly.
