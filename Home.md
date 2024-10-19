@@ -34,7 +34,7 @@ Found [here](https://www.snbforums.com/threads/introducing-merlinau-the-ultimate
 **Answer 9:** MerlinAU includes an "Update Check Schedule" via a cron job and Postponement days options, allowing users to avoid updates during inconvenient times. Additionally, users can fine-tune the update check schedule using the cron job setting found in the Main Menu, providing further flexibility in managing firmware updates.
 Please reference [crontab.guru](https://crontab.guru/) for [cron examples](https://crontab.guru/examples.html).
 
-Please also reference question 21 in this FAQ for cron schedule limitations.
+Please also reference question 22 in this FAQ for cron schedule limitations.
 
 ### Question 10: What failsafes are in place for automated updates, especially concerning router crashes?
 **Answer 10:** MerlinAU uses the same update process as manual updates, however, it includes memory management, checksum verification, and log file verification. It recommends using BACKUPMON for backups before flashing firmware updates.
