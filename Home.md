@@ -48,7 +48,7 @@ Please also reference question 22 in this FAQ for cron schedule limitations.
 - strongly recommended
 
 The script will pause until run interactively and the flash is approved. Otherwise the changelog feature can be disabled under advanced options. 
-Users are reminded to review change logs independently and thoroughly.
+Users are reminded to review change logs independently and thoroughly. The changelog verification can also be pre-approved before the expected runtime. More information below in Question 12.
 
 ### Question 12: How does the new pre-approval feature for changelog checks work?
 **Answer 12:** The new pre-approval feature notifies you immediately when an update with high-risk phrases is detected. You’ll receive an email if email notifications are enabled, and a menu option will appear in MerlinAU to approve or block the update as a visual indicator the script will be blocked until approved. By default, updates with high-risk phrases are always blocked. You can approve the update to let it proceed as a cron job or handle it manually when running interactively. This allows you to manage the changelog check safely and efficiently before the update is scheduled.
@@ -60,7 +60,7 @@ Users are reminded to review change logs independently and thoroughly.
 **Answer 14:** MerlinAU verifies the firmware file's integrity before updating and halts the process if discrepancies are found, notifying the user. If the firmware file's checksum doesn't match, MerlinAU halts the update process and sends an email notification.
 
 ### Question 15: Does MerlinAU stop other services and unmount the USB drive(s) before flashing?
-**Answer 15:** Yes, it stops all Entware services and safely ejects the USB drive before proceeding with the firmware flash.
+**Answer 15:** Yes, it stops all Entware services and removes any third party cron jobs before safely ejecting the USB drive and proceeding with the firmware flash.
 
 ### Question 16: What do we do in a worst-case scenario?
 **Answer 16:** In the event of a worst-case scenario where your router is not functioning as expected and standard troubleshooting steps have not resolved the issue, the first step is to perform a Factory Defaults Reset.
