@@ -31,7 +31,7 @@ Found [here](https://www.snbforums.com/threads/introducing-merlinau-the-ultimate
 **Answer 8:** Yes, each node requires the MerlinAU installed individually for updates.
 
 ### Question 9: Is there a feature to schedule firmware updates to avoid interruptions?
-**Answer 9:** MerlinAU includes an "Update Check Schedule" via a cron job and Postponement days options, allowing users to avoid updates during inconvenient times. Additionally, users can fine-tune the update check schedule using the cron job setting found in the Main Menu, providing further flexibility in managing firmware updates.
+**Answer 9:** MerlinAU includes an "Update Check Schedule" via a cron job and Postponement days options, allowing users to avoid updates during inconvenient times. Additionally, users can fine-tune the update check schedule using the cron job setting found in the "Advanced Options" Menu, providing further flexibility in managing firmware updates.
 Please reference [crontab.guru](https://crontab.guru/) for [cron examples](https://crontab.guru/examples.html).
 
 Please also reference question 22 in this FAQ for cron schedule limitations.
