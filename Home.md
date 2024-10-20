@@ -119,7 +119,7 @@ You still need MerlinAU for each node you wish to auto-update. The "AiMesh Nodes
 **Answer 24:** Yes, Gnuton is supported as of version 1.3.0 of MerlinAU and version 388.8_2 and above with Gnuton firmware. You will need to manually update to 388.8_2 for MerlinAU to function correctly.
 
 ### Question 25: I use SSH externally/remotely, can I still run MerlinAU to flash the router?
-**Answer 24:** Yes, however keep in mind that MerlinAU may quit pre-maturely if the SSH connection is terminated before the flash is started.
+**Answer 25:** Yes, however keep in mind that MerlinAU may quit pre-maturely if the SSH connection is terminated before the flash is started.
 
 To help with this situation, as of version 1.2.7 an 'Advanced Options' toggle was included to keep TailScale/ZeroTier VPN connections ALIVE while flashing as long as possible. Keep in mind this option is DISABLED by default, only enable it if you require Tailscale/ZeroTier VPN services to remain active while flashing. 
 When enabled, MerlinAU will skip shutting down those specific services.
