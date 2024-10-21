@@ -120,6 +120,6 @@ You still need MerlinAU for each node you wish to auto-update. The "AiMesh Nodes
 
 ### Question 25: I use SSH externally/remotely, can I still run MerlinAU to flash the router?
 **Answer 25:** Yes, however keep in mind that MerlinAU may quit pre-maturely if the SSH connection is terminated before the flash is started.
+The recommended method would be to set the cron job schedule to when you want the flash to run and logout of SSH. This allows the script to run in non-interactive mode.
 
-To help with this situation, as of version 1.2.7 an 'Advanced Options' toggle was included to keep TailScale/ZeroTier VPN connections ALIVE while flashing as long as possible. Keep in mind this option is DISABLED by default, only enable it if you require Tailscale/ZeroTier VPN services to remain active while flashing. 
-When enabled, MerlinAU will skip shutting down those specific services.
+To help with this situation, as of version 1.2.7 an 'Advanced Options' toggle was included to keep TailScale/ZeroTier VPN connections ALIVE while flashing as long as possible. Keep in mind this option is DISABLED by default, only enable it if you require Tailscale/ZeroTier VPN services to remain active while flashing. When enabled, MerlinAU will skip shutting down those specific services to keep the SSH session open until the flash has started.
