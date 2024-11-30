@@ -99,12 +99,14 @@ We require that cron jobs are never set to execute more frequently than every 15
 Minute Parameter Restrictions:
 The updated system enforces that the minute field in cron schedules must be set to exact numbers rather than intervals. This means you cannot use step values like */10 or 0/10 for minutes. For example:
 
-Valid Schedules:
-0,15,30,45 * * * * (Runs at every quarter hour)
-15 * * * * (Runs at the 15th minute of every hour)
-Invalid Schedules:
-*/10 * * * * (Every 10 minutes)
-0/10 * * * * (Every 10 minutes starting at minute 0)
+- Valid Schedules:
+- 0,15,30,45 * * * * (Runs at every quarter hour)
+- 15 * * * * (Runs at the 15th minute of every hour)
+
+- Invalid Schedules:
+- */10 * * * * (Every 10 minutes)
+- 0/10 * * * * (Every 10 minutes starting at minute 0)
+
 This restriction prevents novice users from setting up cron schedules that, while syntactically correct on some systems, are not suitable for F/W updates. For instance, scheduling a job to run every 30 minutes (*/30 * * * *) is not permitted.
 
 Alternative Scheduling Method:
