@@ -113,7 +113,9 @@ This restriction prevents novice users from setting up cron schedules that, whil
 
 **Alternative Scheduling Method:**
 
-Instead of using interval-based scheduling, set the cron job to run at specific times. For example, if you want a task to run 15 minutes into the future, you can set the cron schedule with the HOUR and MINUTE parameters accordingly. Suppose the current time is 10:50 PM; you can schedule the cron job to run at 11:05 PM by setting: 5 23 * * *
+Instead of using interval-based scheduling, set the cron job to run at specific times. For example, if you want a task to run 15 minutes into the future, you can set the cron schedule with the HOUR and MINUTE parameters accordingly. 
+Suppose the current time is 10:50 PM; you can schedule the cron job to run at 11:05 PM by setting: 
+- 5 23 * * *
 
 **Recommendation:**
 Always ensure your cron job schedules adhere to these constraints to avoid issues with triggering. We highly recommend reviewing your cron job schedule settings with [crontab.guru](https://crontab.guru/) to ensure they are correctly configured for the router's embedded cron daemon.
