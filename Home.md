@@ -93,28 +93,29 @@ The firmware file itself is deleted from the home directory in the reboot post-f
 ### Question 22: Why is my scheduled cron job not triggering at the expected times? Are there limitations to the cron job schedules?
 **Answer 22:** Yes, there are specific limitations to how cron jobs can be scheduled, especially concerning firmware (F/W) updates.
 
-Minimum Interval:
+**Minimum Interval:**
+
 We require that cron jobs are never set to execute more frequently than every 15 minutes (e.g., */15 * * * *). This is due to the MerlinAU lock file, which ensures that updates occur without interruption by releasing the lock only after 10 minutes have passed.
 
-Minute Parameter Restrictions:
+**Minute Parameter Restrictions:**
 
 The updated system enforces that the minute field in cron schedules must be set to exact numbers rather than intervals. This means you cannot use step values like */10 or 0/10 for minutes. For example:
 
-Valid Schedules:
+**Valid Schedules:**
 - 0,15,30,45 * * * * (Runs at every quarter hour)
 - 15 * * * * (Runs at the 15th minute of every hour)
 
-Invalid Schedules:
+**Invalid Schedules:**
 - */10 * * * * (Every 10 minutes)
 - 0/10 * * * * (Every 10 minutes starting at minute 0)
 
 This restriction prevents novice users from setting up cron schedules that, while syntactically correct on some systems, are not suitable for F/W updates. For instance, scheduling a job to run every 30 minutes (*/30 * * * *) is not permitted.
 
-Alternative Scheduling Method:
+**Alternative Scheduling Method:**
 
 Instead of using interval-based scheduling, set the cron job to run at specific times. For example, if you want a task to run 15 minutes into the future, you can set the cron schedule with the HOUR and MINUTE parameters accordingly. Suppose the current time is 10:50 PM; you can schedule the cron job to run at 11:05 PM by setting: 5 23 * * *
 
-Recommendation:
+**Recommendation:**
 Always ensure your cron job schedules adhere to these constraints to avoid issues with triggering. We highly recommend reviewing your cron job schedule settings with [crontab.guru](https://crontab.guru/) to ensure they are correctly configured for the router's embedded cron daemon.
 
 For more detailed examples and discussions, refer to this [forum thread](https://www.snbforums.com/threads/merlinau-v1-0-8-the-ultimate-firmware-auto-updater-now-available-in-amtm.88577/post-899085).
