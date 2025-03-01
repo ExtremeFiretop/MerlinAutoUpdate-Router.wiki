@@ -136,3 +136,11 @@ You still need MerlinAU for each node you wish to auto-update. The "AiMesh Nodes
 The recommended method would be to set the cron job schedule to when you want the flash to run and logout of SSH. This allows the script to run in non-interactive mode.
 
 To help with this situation, as of version 1.2.7 an 'Advanced Options' toggle was included to keep Tailscale/ZeroTier VPN connections ALIVE while flashing as long as possible. Keep in mind this option is DISABLED by default, only enable it if you require Tailscale/ZeroTier VPN services to remain active while flashing. When enabled, MerlinAU will skip shutting down those specific services to keep a remote interactive SSH session open until the flash has started.
+
+### Question 26: How do I manage configuration changes when using the new WebUI alongside the core script in MerlinAU v1.4.0?
+**Answer 26:** In version 1.4.0, the new WebUI offers most of the core script’s features—but not all. If you find a feature missing in the WebUI, please refer to the core script. It’s important to note that the WebUI and the core CLI should not be used concurrently whenever possible, as they aren’t designed to dynamically sync configuration changes in real time.
+
+If you do have both interfaces open and make changes in one, the best way to update the CLI menus is by using the new key combination:
+<Ctrl-R> + <Ctrl-L> + <Enter>
+
+This “reload & refresh” sequence ensures that the CLI menus accurately reflect any updates. Any discrepancies between the two interfaces while running simultaneously should be resolved using this key sequence rather than expecting automatic synchronization.
